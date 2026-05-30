@@ -1,0 +1,131 @@
+﻿@model IEnumerable<QuanLySanPham.Models.SanPham>
+
+@using QuanLySanPham.Extensions
+
+<h2>DANH SÁCH SẢN PHẨM</h2>
+
+<form method="get">
+
+    <input type="text"
+           name="strTenSanPham"
+           placeholder="Tên sản phẩm" />
+
+    <input type="text"
+           name="strCongDung"
+           placeholder="Công dụng" />
+
+    <input type="number"
+           name="decGiaMin"
+           placeholder="Giá min" />
+
+    <input type="number"
+           name="decGiaMax"
+           placeholder="Giá max" />
+
+    <select name="intDanhMucId"
+            class="form-control">
+
+        <option value="">--Danh mục--</option>
+
+        @foreach (var item in ViewBag.lstDanhMuc)
+        {
+            <option value="@item.Id">
+                @item.TenDanhMuc
+            </option>
+        }
+
+    </select>
+
+    <label>
+        <input type="checkbox"
+               name="blGanHetHan"
+               value="true" />
+        Gần hết hạn
+    </label>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Tìm kiếm
+    </button>
+
+</form>
+
+<p>
+    @Html.ActionLink("Thêm sản phẩm",
+            "Create",
+            null,
+            new { @class = "btn btn-success" })
+</p>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Tên SP</th>
+            <th>Công dụng</th>
+            <th>Giá</th>
+            <th>Hạn sử dụng</th>
+            <th>Trạng thái</th>
+            <th>Danh mục</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(x => item.TenSanPham)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(x => item.CongDung)
+                </td>
+
+                <td>
+                    @item.Gia.ToCurrencyVN()
+                </td>
+
+                <td>
+                    @item.HanSuDung.ToString("dd/MM/yyyy")
+                </td>
+
+                <td>
+                    @Html.RenderTrangThai(item.TrangThaiSanPham)
+                </td>
+
+                <td>
+                    @item.objDanhMuc?.TenDanhMuc
+                </td>
+
+                <td>
+
+                    @Html.ActionLink(
+                             "Sửa",
+                             "Edit",
+                             new { id = item.Id },
+                             new { @class = "btn btn-warning" })
+
+                    @Html.ActionLink(
+                             "Chi tiết",
+                             "Details",
+                             new { id = item.Id },
+                             new { @class = "btn btn-info" })
+
+                    @Html.ActionLink(
+                             "Xóa",
+                             "Delete",
+                             new { id = item.Id },
+                             new { @class = "btn btn-danger" })
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
