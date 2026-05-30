@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QuanLySanPham.Data;
+using QuanLySanPham.Enums;
 using QuanLySanPham.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace QuanLySanPham.Controllers
 {
@@ -79,7 +80,9 @@ namespace QuanLySanPham.Controllers
         // GET: SanPham/Create
         public IActionResult Create()
         {
-            ViewData["DanhMucId"] = new SelectList(_context.DanhMuc, "Id", "TenDanhMuc");
+            ViewBag.TrangThaiList = Enum.GetValues(
+                typeof(TrangThaiSanPham));
+
             return View();
         }
 
